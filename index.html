@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>c = 299,792,458 m/s</title>
+<meta property="og:title" content="A constant in the universe 💫" />
+<meta property="og:description" content="Mansi, this one's for you. Open me 🥺" />
+<style>
+  :root{
+    --bg:#05060a; --bg2:#0b0f1e; --cyan:#4df0ff; --cyan-dim:#1c6c78;
+    --pink:#ff5c8a; --pink-dark:#e03e6d; --green:#3fd07a;
+    --txt:#e8f6ff; --muted:#7f96a8; --card:#11182b;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;min-height:100%;overflow-x:hidden;}
+  body{
+    font-family:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+    background:radial-gradient(1200px 800px at 50% -10%,#101a33 0%,var(--bg2) 45%,var(--bg) 100%);
+    color:var(--txt); min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:22px; position:relative;
+  }
+  .stars{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;}
+  .star{position:absolute;background:#fff;border-radius:50%;opacity:.5;animation:tw 3s ease-in-out infinite;}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+
+  .wrap{position:relative;z-index:2;width:100%;max-width:640px;}
+  .screen{display:none;animation:fade .7s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .mono-sm{color:var(--cyan);font-size:.8rem;letter-spacing:1px;opacity:.8;}
+  h1{font-size:clamp(1.5rem,5.5vw,2.4rem);line-height:1.25;margin:.4em 0;}
+  h2{font-size:clamp(1.2rem,4.5vw,1.7rem);margin:.3em 0;}
+  p{font-size:clamp(.95rem,3.4vw,1.1rem);line-height:1.6;color:#cfe3f2;}
+  .muted{color:var(--muted);}
+  .cyan{color:var(--cyan);}
+  .pink{color:var(--pink);}
+
+  .term{background:#0a0e1a;border:1px solid var(--cyan-dim);border-radius:12px;
+    padding:20px 18px;box-shadow:0 0 40px rgba(77,240,255,.08);min-height:240px;}
+  .term .bar{display:flex;gap:7px;margin-bottom:14px;}
+  .term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+  .dot-r{background:#ff5f56}.dot-y{background:#ffbd2e}.dot-g{background:#27c93f}
+  .line{white-space:pre-wrap;font-size:.86rem;color:#8ef0b8;margin:2px 0;}
+  .line.c{color:var(--cyan)}.line.w{color:#e8f6ff}.line.p{color:var(--pink)}
+  .cursor{display:inline-block;width:9px;height:1.1em;background:var(--cyan);
+    vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0}}
+
+  .card{background:var(--card);border:1px solid rgba(77,240,255,.18);border-radius:16px;
+    padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.5);}
+  .photo{width:100%;border-radius:12px;display:block;margin:0 auto 14px;
+    border:1px solid rgba(255,255,255,.1);max-height:56vh;object-fit:contain;background:#06080f;}
+
+  .btn{border:none;border-radius:40px;padding:14px 30px;font-size:1rem;font-weight:700;
+    cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .2s,background .2s;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);}
+  .btn:active{transform:scale(.97);}
+  .btn-cyan{background:var(--cyan);color:#04121a;}
+  .btn-cyan:hover{transform:scale(1.04);box-shadow:0 0 24px rgba(77,240,255,.5);}
+  .btn-pink{background:var(--pink);color:#fff;}
+  .btn-pink:hover{transform:scale(1.04);box-shadow:0 0 24px rgba(255,92,138,.5);}
+
+  .inp{width:100%;background:#06080f;border:1px solid var(--cyan-dim);border-radius:10px;
+    color:var(--cyan);font-family:inherit;font-size:1.3rem;letter-spacing:2px;
+    padding:14px;text-align:center;margin:10px 0;}
+  .inp:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 16px rgba(77,240,255,.3);}
+  .hint{min-height:1.4em;color:var(--pink);font-size:.9rem;margin-top:6px;}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0;}
+  .stat{background:#0a1120;border:1px solid rgba(77,240,255,.15);border-radius:12px;padding:14px;text-align:center;}
+  .stat b{display:block;font-size:1.5rem;color:var(--cyan);}
+  .stat span{font-size:.75rem;color:var(--muted);}
+
+  .buttons{margin-top:22px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;}
+  #yesBtn{background:var(--green);color:#04210f;padding:18px 46px;font-size:1.25rem;font-weight:800;}
+  #yesBtn:hover{transform:scale(1.08);box-shadow:0 0 28px rgba(63,208,122,.5);}
+  #noBtn{background:var(--pink);color:#fff;padding:12px 26px;position:relative;z-index:60;}
+
+  /* spicy-page pair: YES grows, NO shrinks */
+  #yesBtn2{background:var(--green);color:#04210f;padding:16px 40px;font-size:1.1rem;font-weight:800;
+    transition:transform .2s ease, box-shadow .2s ease;}
+  #yesBtn2:hover{box-shadow:0 0 28px rgba(63,208,122,.5);}
+  #noBtn2{background:var(--pink);color:#fff;padding:12px 26px;position:relative;z-index:60;
+    transition:transform .2s ease, opacity .2s ease;}
+
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5;}
+  .heart{position:absolute;bottom:-40px;font-size:24px;animation:floatUp linear forwards;}
+  @keyframes floatUp{to{transform:translateY(-112vh) rotate(360deg);opacity:0;}}
+
+  .center{text-align:center;}
+  .pad{margin-top:18px;}
+  .tiny{font-size:.75rem;color:var(--muted);margin-top:14px;}
+  .quote{border-left:2px solid var(--pink);padding-left:12px;text-align:left;color:#e8d4de;font-style:italic;margin:12px 0;}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+
+  <!-- ===== SCREEN 0 : BOOT ===== -->
+  <section class="screen active" id="s0">
+    <div class="term" id="term">
+      <div class="bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+      <div id="bootlog"></div>
+    </div>
+    <div class="center pad" id="bootBtnWrap" style="display:none;">
+      <button class="btn btn-cyan" onclick="go('s1')">▶ run proposal.exe</button>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 1 : INTRO ===== -->
+  <section class="screen" id="s1">
+    <div class="card center">
+      <div class="mono-sm">// physics fact #1</div>
+      <h1>The speed of light is <span class="cyan">299,792,458</span> m/s.</h1>
+      <p>It never changes. It's one of the universe's few true constants.</p>
+      <p class="muted">You once saved this number as my WhatsApp name without knowing why I love it.
+      Here's the secret: <span class="pink">some constants you only recognise after they show up.</span></p>
+      <p>You're mine, Mansi.</p>
+      <div class="pad"><button class="btn btn-cyan" onclick="go('s2')">continue →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2 : ORIGIN / PHOTO ===== -->
+  <section class="screen" id="s2">
+    <div class="card center">
+      <div class="mono-sm">// where two signals met</div>
+      <img class="photo" src="images/call.jpeg" alt="our first video call" />
+      <h2>Same school. Same Bikaner. Same Sobby.</h2>
+      <p>KV No. 2 — you in 3rd–5th, me in 7th–9th. Same corridors, same friends,
+      never once at the same time. <span class="cyan">A lifetime of near-misses.</span></p>
+      <p class="muted">Then on <span class="pink">24 Sept</span>, 11:32pm: <i>"Hiii. What's up."</i>
+      Two paths that should've crossed as kids finally did — Ajmer to here, across a screen.</p>
+      <div class="pad"><button class="btn btn-cyan" onclick="go('s3')">decode us →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 3 : PUZZLE 1 (binary) ===== -->
+  <section class="screen" id="s3">
+    <div class="card center">
+      <div class="mono-sm">// puzzle 1 / 3 · SIOT: decode the signal</div>
+      <h2>A sensor sent you a byte.</h2>
+      <p>Decode this binary to a single letter (ASCII). It's how I feel, in one word's first letter.</p>
+      <p class="cyan" style="font-size:1.4rem;letter-spacing:3px;">0 1 0 0 1 1 0 0</p>
+      <input class="inp" id="p1" maxlength="1" placeholder="?" autocomplete="off" />
+      <div class="hint" id="h1"></div>
+      <button class="btn btn-cyan" onclick="check1()">transmit</button>
+    </div>
+  </section>
+
+  <!-- ===== MEMORY 1 ===== -->
+  <section class="screen" id="m1">
+    <div class="card center">
+      <div class="mono-sm">✓ decoded: L — for the thing I won't say yet</div>
+      <img class="photo" src="images/mem1.jpeg" alt="mansi" />
+      <p><span class="pink">04 Oct, 2:47am.</span> You typed: <i>"You are kinda cute 💖"</i> and
+      <i>"Army brat naa."</i></p>
+      <p class="muted">Your dad: Army. Mine: Air Force. Two fauji kids who grew up moving,
+      landing on the same frequency at 2am like it was nothing.</p>
+      <div class="pad"><button class="btn btn-cyan" onclick="go('s4')">next signal →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 4 : PUZZLE 2 (SSB rate) ===== -->
+  <section class="screen" id="s4">
+    <div class="card center">
+      <div class="mono-sm">// puzzle 2 / 3 · access code</div>
+      <h2>Enter <span class="pink">your</span> number.</h2>
+      <p>The SSB women's selection rate. The odds you're taking on to earn those stars —
+      and I believe, with everything I have, that you'll make it.</p>
+      <p class="muted">Type it as a percentage:</p>
+      <input class="inp" id="p2" placeholder="0.0__ %" autocomplete="off" inputmode="decimal" />
+      <div class="hint" id="h2"></div>
+      <button class="btn btn-cyan" onclick="check2()">authenticate</button>
+    </div>
+  </section>
+
+  <!-- ===== MEMORY 2 (uniform) ===== -->
+  <section class="screen" id="m2">
+    <div class="card center">
+      <div class="mono-sm">✓ access granted · 0.016% · and you'll be in it</div>
+      <img class="photo" src="images/uniform.jpeg" alt="mansi in uniform" />
+      <p><span class="pink">"Phir army officer ko salute 🫡"</span> — I said that the night your
+      SSB came up, and I meant every letter.</p>
+      <p class="muted">Signals on the shoulder — the same signals you teach at CUR
+      (Intro to Robotics, IoT, Industrial Automation, Mechatronics). 52 km each way from Ajmer,
+      Assistant Professor by day, officer-in-training always — and <span class="pink">still</span>
+      you make time for me till 3am, every night, running on 4 hours of sleep. Madam Professor,
+      you are the most impressive person I know.</p>
+      <div class="pad"><button class="btn btn-cyan" onclick="go('s5')">last puzzle →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 5 : PUZZLE 3 (riddle) ===== -->
+  <section class="screen" id="s5">
+    <div class="card center">
+      <div class="mono-sm">// puzzle 3 / 3 · the final key</div>
+      <h2>One word unlocks the rest.</h2>
+      <p>The friend who was both of ours. The reason a girl from 3rd-class Bikaner and a boy
+      from 7th-class Bikaner ever got introduced, years later. We both call him by his nickname.</p>
+      <input class="inp" id="p3" placeholder="type his name" autocomplete="off" style="letter-spacing:1px;font-size:1.1rem;" />
+      <div class="hint" id="h3"></div>
+      <button class="btn btn-cyan" onclick="check3()">unlock ❤</button>
+    </div>
+  </section>
+
+  <!-- ===== MEMORY 3 / banter + stats ===== -->
+  <section class="screen" id="m3">
+    <div class="card center">
+      <div class="mono-sm">✓ unlocked · thank you, Sobby 🙏</div>
+      <h2>The things we <span class="pink">argue</span> about (and I secretly love):</h2>
+      <p class="quote">You: no non-veg on Tuesdays & Saturdays — it's Hanuman ji's day.<br>
+      Me: an atheist who needs his protein… yet I'm the one who learned that Hanuman ji is
+      <i>mahamaharathi</i>, a rank above Krishna. 😏 I'll keep teasing you. I'll also keep listening.</p>
+      <p class="quote">You: a big, grand wedding with your own money.<br>
+      Me: "shaadi toh scam lagti hai" + court marriage, so we save and <b>travel the whole world</b> —
+      you literally bought a world map, India map and an atlas. Fine. Grand wedding AND the atlas.
+      We do both.</p>
+      <div class="stats">
+        <div class="stat"><b>13,900+</b><span>messages</span></div>
+        <div class="stat"><b>150+</b><span>calls</span></div>
+        <div class="stat"><b>2,100+</b><span>😂 / ❤️ moments</span></div>
+        <div class="stat"><b>∞</b><span>good-nights left</span></div>
+      </div>
+      <div class="pad"><button class="btn btn-cyan" onclick="go('s6')">one more thing →</button></div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 6 : THE QUESTION ===== -->
+  <section class="screen" id="s6">
+    <div class="card center">
+      <img class="photo" src="images/propose.jpeg" alt="mansi" />
+      <div class="mono-sm">// the only variable left is your answer</div>
+      <h1>Mansi — out of infinite possibilities in the universe, I keep choosing you.</h1>
+      <p>You believe in souls crossing lifetimes; I believe there's only this one universe and
+      this one shot. So hear me from both sides:</p>
+      <p class="pink">Of every possible universe, I'm the luckiest to be in the one where I met you —
+      and I want to be with you until time itself stops being a concept. Call it the soul, call it
+      pure chance. Either way, it's you.</p>
+      <h2 class="pink">Will you be my girlfriend?</h2>
+      <div class="buttons">
+        <button class="btn" id="yesBtn" onclick="go('s7')">YES 💍</button>
+        <button class="btn" id="noBtn">No</button>
+      </div>
+      <div class="tiny">— Om</div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 7 : YES ===== -->
+  <section class="screen" id="s7">
+    <div class="card center">
+      <div style="font-size:4rem;">🎉❤️</div>
+      <h1>She said <span class="pink">YES.</span></h1>
+      <p>The speed of light is constant. So is this, starting today.</p>
+      <p class="muted">Ab milna padega, madam professor. No more 2am calls as strangers. 🫡💫</p>
+      <div class="pad"><button class="btn btn-pink" onclick="go('s8')">wait… one tiny bonus question 🙈</button></div>
+      <div class="tiny">c = 299,792,458 m/s · you = constant · 24.09.26 → ∞</div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 8 : SPICY INTEGRAL BONUS ===== -->
+  <section class="screen" id="s8">
+    <div class="card center">
+      <div class="mono-sm">// bonus round · one last evaluation, madam professor</div>
+      <img class="photo" src="images/integral.jpeg" alt="the question" />
+      <p>You teach the hard stuff. This one's easy. Evaluate the integral on the shirt —
+      the answer <i>is</i> the question. 😏</p>
+      <p class="cyan" style="font-size:1.5rem;">WANNA &nbsp; ∫<sub>10</sub><sup>13</sup> 2x dx</p>
+      <input class="inp" id="p4" placeholder="= ?" autocomplete="off" inputmode="numeric" />
+      <div class="hint" id="h4"></div>
+      <button class="btn btn-pink" onclick="check4()">evaluate 🔥</button>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 9 : spicy reveal ===== -->
+  <section class="screen" id="s9">
+    <div class="card center">
+      <h1><span class="pink">∫<sub>10</sub><sup>13</sup> 2x dx = 169 − 100 = 69</span></h1>
+      <h2>So… wanna? 😏</h2>
+      <p class="muted">The answer unlocked the real question. One more time — only one button works,
+      and I think you already know which. 🔒</p>
+      <div class="buttons">
+        <button class="btn" id="yesBtn2" onclick="go('s10')">YES 😏</button>
+        <button class="btn" id="noBtn2">No</button>
+      </div>
+      <div class="tiny">(QED. and also, I love you.) — Om</div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 10 : final ===== -->
+  <section class="screen" id="s10">
+    <div class="card center">
+      <div style="font-size:3.4rem;">😏🔥❤️</div>
+      <h1>Knew it.</h1>
+      <p>That's two yeses tonight, madam professor.</p>
+      <p class="muted">Rest of the problem set is strictly offline. See you soon. 💫</p>
+      <div class="tiny">c = 299,792,458 m/s · you = constant · 24.09.26 → ∞ — Om</div>
+    </div>
+  </section>
+
+</div>
+<div class="hearts" id="hearts"></div>
+
+<script>
+/* starfield */
+(function(){const s=document.getElementById('stars');for(let i=0;i<90;i++){const d=document.createElement('div');d.className='star';const sz=Math.random()*2+1;d.style.width=d.style.height=sz+'px';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=(Math.random()*3)+'s';s.appendChild(d);}})();
+
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='s7'||id==='s9'||id==='s10') celebrate();
+  if(id==='s6') armNoButton();
+  if(id==='s9') armShrinkGrow();
+}
+
+/* boot */
+const bootLines=[
+  {t:"$ ./boot --target=mansi.os",c:"c"},
+  {t:"[ok] locating constant in universe ............. found",c:""},
+  {t:"[ok] mounting /memories/bikaner ................ ok",c:""},
+  {t:"[ok] verifying mutual friend: sobby ............ verified",c:""},
+  {t:"[ok] signal source: 299792458 (speed of light)  stable",c:"c"},
+  {t:"[warn] feelings buffer overflow detected ....... expected",c:"p"},
+  {t:"[ok] decrypting 2 months of chat ............... done",c:""},
+  {t:"",c:""},
+  {t:"system ready. this program was written for one person.",c:"w"},
+];
+(function runBoot(){
+  const log=document.getElementById('bootlog'); let i=0;
+  (function next(){
+    if(i>=bootLines.length){const c=document.createElement('span');c.className='cursor';log.appendChild(c);
+      document.getElementById('bootBtnWrap').style.display='block';return;}
+    const d=document.createElement('div');d.className='line '+bootLines[i].c;
+    d.textContent=bootLines[i].t;log.appendChild(d);i++;setTimeout(next,420);
+  })();
+})();
+
+/* safety-net: after enough tries, let her through */
+function softGate(ok,hintEl,tries,successFn){
+  if(ok){successFn();return 0;}
+  tries++;
+  if(tries===1) hintEl.textContent="Close! Try again 🙂";
+  else if(tries===2) hintEl.textContent="Hint incoming on next try…";
+  else {hintEl.textContent="Eh, you're clearly right. Unlocking 💫";setTimeout(successFn,900);}
+  return tries;
+}
+
+/* p1: 01001100 = 'L' */
+let t1=0;
+function check1(){
+  const v=document.getElementById('p1').value.trim().toUpperCase();
+  const h=document.getElementById('h1');
+  if(t1===1 && v!=='L') h.textContent="Hint: 01001100 = 76 = the 12th letter.";
+  t1=softGate(v==='L',h,t1,()=>go('m1'));
+}
+/* p2: 0.016% — accept common formats */
+let t2=0;
+function check2(){
+  const raw=document.getElementById('p2').value.trim().replace(/\s|%/g,'');
+  const ok=(raw==='0.016'||raw==='.016');
+  const h=document.getElementById('h2');
+  if(t2===1 && !ok) h.textContent="Hint: it's the number you always quote — 0.0_ _ %";
+  t2=softGate(ok,h,t2,()=>go('m2'));
+}
+/* p3: sobby/sourav */
+let t3=0;
+function check3(){
+  const v=document.getElementById('p3').value.trim().toLowerCase();
+  const ok=(v.includes('sobby')||v.includes('sourav'));
+  const h=document.getElementById('h3');
+  if(t3===1 && !ok) h.textContent="Hint: starts with S, ends with Y. Our favourite shy kid.";
+  t3=softGate(ok,h,t3,()=>go('m3'));
+}
+/* p4: integral of 2x from 10 to 13 = 69 */
+let t4=0;
+function check4(){
+  const v=document.getElementById('p4').value.trim().replace(/\s/g,'');
+  const ok=(v==='69');
+  const h=document.getElementById('h4');
+  if(t4===1 && !ok) h.textContent="Hint: ∫2x dx = x². So x² evaluated: 13² − 10².";
+  t4=softGate(ok,h,t4,()=>go('s9'));
+}
+['p1','p2','p3','p4'].forEach((id,idx)=>{document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){[check1,check2,check3,check4][idx]();}});});
+
+/* runaway NO */
+function armNoButton(){
+  const noBtn=document.getElementById('noBtn');
+  function runAway(){
+    noBtn.style.position='fixed';
+    const pad=16,w=noBtn.offsetWidth,h=noBtn.offsetHeight;
+    noBtn.style.left=Math.max(pad,Math.random()*(window.innerWidth-w-pad))+'px';
+    noBtn.style.top=Math.max(pad,Math.random()*(window.innerHeight-h-pad))+'px';
+  }
+  noBtn.onmouseover=runAway; noBtn.onmousemove=runAway;
+  noBtn.addEventListener('touchstart',e=>{e.preventDefault();runAway();},{passive:false});
+  noBtn.onclick=e=>{e.preventDefault();runAway();};
+}
+
+/* spicy page: YES grows, NO shrinks + dodges, never clickable */
+function armShrinkGrow(){
+  const yes=document.getElementById('yesBtn2');
+  const no=document.getElementById('noBtn2');
+  let yScale=1, nScale=1;
+  yes.style.transform='scale(1)';
+  no.style.transform='scale(1)';
+  no.style.opacity='1';
+  function dodge(){
+    // grow YES, shrink NO
+    yScale=Math.min(yScale+0.18,2.2);
+    nScale=Math.max(nScale-0.16,0.12);
+    yes.style.transform='scale('+yScale+')';
+    no.style.opacity=Math.max(nScale,0.15);
+    // move NO somewhere else so the pointer can't land on it, shrunk
+    no.style.position='fixed';
+    const pad=16,w=no.offsetWidth*nScale,h=no.offsetHeight*nScale;
+    no.style.transform='scale('+nScale+')';
+    no.style.left=Math.max(pad,Math.random()*(window.innerWidth-w-pad))+'px';
+    no.style.top=Math.max(pad,Math.random()*(window.innerHeight-h-pad))+'px';
+  }
+  no.onmouseover=dodge; no.onmousemove=dodge;
+  no.addEventListener('touchstart',e=>{e.preventDefault();dodge();},{passive:false});
+  no.onclick=e=>{e.preventDefault();dodge();};
+}
+
+/* celebration */
+function celebrate(){
+  const c=document.getElementById('hearts');const sym=['❤️','💖','💕','✨','💫','🎉','🫶'];
+  for(let i=0;i<70;i++){const h=document.createElement('div');h.className='heart';
+    h.textContent=sym[Math.floor(Math.random()*sym.length)];
+    h.style.left=Math.random()*100+'vw';h.style.fontSize=(18+Math.random()*28)+'px';
+    h.style.animationDuration=(3+Math.random()*4)+'s';h.style.animationDelay=(Math.random()*2)+'s';
+    c.appendChild(h);setTimeout(()=>h.remove(),9000);}
+}
+</script>
+</body>
+</html>
